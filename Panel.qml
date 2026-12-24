@@ -201,7 +201,7 @@ function restartHotspot() {
     id: button
     anchors.fill: parent
     bar: root.bar
-    text: root.active ? "󰤨" : "󰤮"
+    text: root.active ? "󰄙" : "󰖯"
     active: root.active || root.busy
     tooltipText: root.active
       ? ("Wi-Fi Hotspot · " + root.ssid)
@@ -267,7 +267,7 @@ function restartHotspot() {
         Text {
           id: heroIcon
           textFormat: Text.PlainText
-          text: root.active ? "󰤨" : "󰤮"
+          text: root.active ? "󰄙" : "󰖯"
           color: root.active ? "#ffffff" : Qt.darker("#ffffff", 1.4)
           font.family: Style.font.family
           font.pixelSize: Style.font.display
