@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "com.sandy.wifi-hotspot",
+  "name": "Wi-Fi Hotspot",
+  "version": "1.0.0",
+  "author": "Sandy",
+  "description": "Share your internet connection as a Wi-Fi hotspot (2.4 / 5 GHz)",
+  "kinds": [
+    "bar-widget"
+  ],
+  "entryPoints": {
+    "barWidget": "Panel.qml"
+  },
+  "barWidget": {
+    "displayName": "Wi-Fi Hotspot",
+    "description": "Share internet as a Wi-Fi hotspot",
+    "category": "Network",
+    "allowMultiple": false
+  }
+}
