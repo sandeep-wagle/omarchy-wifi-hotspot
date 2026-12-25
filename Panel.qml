@@ -53,7 +53,7 @@ Panel {
     if (root.busy || root.active) return
     root.busy = true
     root.errorMessage = ""
-    var args = ["sudo", "omarchy-network-hotspot", "start"]
+    var args = ["omarchy-network-hotspot", "start"]
     if (root.startBand && root.startBand !== "auto") {
       args.push("--band")
       args.push(root.startBand)
@@ -73,7 +73,7 @@ Panel {
   function stopHotspot() {
     root.busy = true
     root.errorMessage = ""
-    Quickshell.execDetached(["bash", "-c", "sudo omarchy-network-hotspot stop >/dev/null 2>&1 &"])
+    Quickshell.execDetached(["bash", "-c", "omarchy-network-hotspot stop >/dev/null 2>&1 &"])
     root.busy = false
   }
 
@@ -110,7 +110,7 @@ Panel {
   function applySsid() {
     var s = root.editSsid || root.ssid || "Omarchy-Hotspot"
     if (s.length < 1 || s.length > 32) { root.errorMessage = "SSID must be 1-32 characters"; return }
-    Quickshell.execDetached(["bash", "-c", "printf %s " + Util.shellQuote(s) + " | sudo tee " + Util.shellQuote(root.homeDir + "/.config/omarchy/hotspot/ssid") + " >/dev/null"])
+    Quickshell.execDetached(["bash", "-c", "printf %s " + Util.shellQuote(s) + " | pkexec tee " + Util.shellQuote(root.homeDir + "/.config/omarchy/hotspot/ssid") + " >/dev/null"])
     root.ssid = s
     root.editSsid = s
     root.infoMessage = "SSID saved"
@@ -121,7 +121,7 @@ Panel {
   function applyPassword() {
     var p = root.editPassword || root.password || ""
     if (p.length > 0 && (p.length < 8 || p.length > 63)) { root.errorMessage = "Password must be 8-63 characters"; return }
-    Quickshell.execDetached(["bash", "-c", "printf %s " + Util.shellQuote(p) + " | sudo tee " + Util.shellQuote(root.homeDir + "/.config/omarchy/hotspot/passphrase") + " >/dev/null"])
+    Quickshell.execDetached(["bash", "-c", "printf %s " + Util.shellQuote(p) + " | pkexec tee " + Util.shellQuote(root.homeDir + "/.config/omarchy/hotspot/passphrase") + " >/dev/null"])
     root.password = p
     root.editPassword = p
     root.infoMessage = "Password saved"
